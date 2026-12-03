@@ -83,6 +83,51 @@ public class BFS {
 		
 		return ans;
     }
+
+	//https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/description/?envType=problem-list-v2&envId=egdfqalg
+	public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List<List<Integer>> ans = new ArrayList<>();
+		
+		if(root == null) {
+			return ans;
+		}
+		
+		Deque<TreeNode> deque = new LinkedList<>();
+		deque.offer(root);	
+        
+        boolean rev = false;
+
+		while(!deque.isEmpty()) {
+			int size = deque.size();
+			List<Integer> currentLevel = new ArrayList<>(size);
+
+			for(int i = 0; i < size; i++) {
+				if(rev){
+					TreeNode currentNode = deque.pollLast();
+					currentLevel.add(currentNode.val);
+					if(currentNode.right != null) {
+						deque.offerFirst(currentNode.right);
+					}
+					if(currentNode.left != null) {
+						deque.offerFirst(currentNode.left);
+					}
+				}
+				else{
+					TreeNode currentNode = deque.pollFirst();
+					currentLevel.add(currentNode.val);
+					if(currentNode.left != null) {
+						deque.offerLast(currentNode.left);
+					}
+					if(currentNode.right != null) {
+						deque.offerLast(currentNode.right);
+					}
+				}
+			}
+			rev = !rev;	
+			ans.add(currentLevel);
+		}
+		return ans;
+    }
 	
 	
 } 
